@@ -1,0 +1,182 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-datasources
+  namespace: monitoring
+data:
+  prometheus-datasource.yaml: |
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        type: prometheus
+        access: proxy
+        url: http://prometheus.monitoring.svc.cluster.local:9090
+        isDefault: true
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboards-provider
+  namespace: monitoring
+data:
+  dashboards.yaml: |
+    apiVersion: 1
+    providers:
+      - name: default
+        orgId: 1
+        folder: ""
+        type: file
+        disableDeletion: false
+        editable: true
+        options:
+          path: /var/lib/grafana/dashboards
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-java-backend
+  namespace: monitoring
+data:
+  java-backend-dashboard.json: |
+    {
+      "annotations": {
+        "list": []
+      },
+      "editable": true,
+      "panels": [
+        {
+          "type": "stat",
+          "title": "Total Requests",
+          "gridPos": { "x": 0, "y": 0, "w": 8, "h": 6 },
+          "targets": [
+            {
+              "expr": "java_backend_requests_total",
+              "legendFormat": "total"
+            }
+          ]
+        },
+        {
+          "type": "timeseries",
+          "title": "Requests by Status",
+          "gridPos": { "x": 8, "y": 0, "w": 16, "h": 6 },
+          "targets": [
+            {
+              "expr": "sum by (status) (rate(java_backend_requests_by_route_total[1m]))",
+              "legendFormat": "status {{status}}"
+            }
+          ]
+        },
+        {
+          "type": "timeseries",
+          "title": "Requests by Path",
+          "gridPos": { "x": 0, "y": 6, "w": 12, "h": 8 },
+          "targets": [
+            {
+              "expr": "sum by (path) (rate(java_backend_requests_by_route_total[1m]))",
+              "legendFormat": "{{path}}"
+            }
+          ]
+        },
+        {
+          "type": "stat",
+          "title": "In-flight Requests",
+          "gridPos": { "x": 12, "y": 6, "w": 6, "h": 8 },
+          "targets": [
+            {
+              "expr": "java_backend_inflight_requests",
+              "legendFormat": "inflight"
+            }
+          ]
+        },
+        {
+          "type": "stat",
+          "title": "Uptime Seconds",
+          "gridPos": { "x": 18, "y": 6, "w": 6, "h": 8 },
+          "targets": [
+            {
+              "expr": "java_backend_uptime_seconds",
+              "legendFormat": "uptime"
+            }
+          ]
+        }
+      ],
+      "schemaVersion": 39,
+      "style": "dark",
+      "tags": ["java", "backend", "prometheus"],
+      "templating": {
+        "list": []
+      },
+      "time": {
+        "from": "now-15m",
+        "to": "now"
+      },
+      "timezone": "browser",
+      "title": "Java Backend Overview",
+      "version": 1
+    }
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+    spec:
+      containers:
+        - name: grafana
+          image: grafana/grafana
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          env:
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              value: "admin"
+          volumeMounts:
+            - name: datasources
+              mountPath: /etc/grafana/provisioning/datasources
+            - name: dashboards-provider
+              mountPath: /etc/grafana/provisioning/dashboards
+            - name: dashboard-java-backend
+              mountPath: /var/lib/grafana/dashboards
+      volumes:
+        - name: datasources
+          configMap:
+            name: grafana-datasources
+        - name: dashboards-provider
+          configMap:
+            name: grafana-dashboards-provider
+        - name: dashboard-java-backend
+          configMap:
+            name: grafana-dashboard-java-backend
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: monitoring
+spec:
+  type: NodePort
+  selector:
+    app: grafana
+  ports:
+    - port: 3000
+      targetPort: 3000
+      nodePort: 30300

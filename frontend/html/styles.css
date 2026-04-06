@@ -1,0 +1,76 @@
+body {
+  background: radial-gradient(#FCE0C0, #A65000);
+  display: grid;
+  place-items: center;
+  place-content: center;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.hidden {
+  display: none;
+}
+
+.myh1 {
+  background-color: #FCCF5F;
+  color: #A10300;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 500%;
+  font-family: Impact, sans-serif;
+}
+
+.myh1:hover {
+  background-color: #A10300;
+  color: #FCCF5F;
+}
+
+.button {
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  text-align: center;
+  display: inline-block;
+  font-size: 50px;
+  margin: 12px 4px;
+  transition-duration: 0.4s;
+  cursor: pointer;
+  font-family: Impact, sans-serif;
+}
+
+.button1 {
+  background-color: white;
+  color: black;
+  border: 10px solid #FF9EC9;
+}
+
+.button1:hover {
+  background-color: #BA0054;
+  color: white;
+}
+
+#resourcesContainer {
+  display: grid;
+  place-items: center;
+}
+
+#detailView h1 {
+  font-size: 80px;
+  font-family: "American Typewriter", serif;
+  font-weight: 1000;
+  margin-bottom: 10px;
+}
+
+#detailView h2 {
+  font-size: 50px;
+  font-family: FreeMono, monospace;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+#detailView p {
+  font-size: 25px;
+  font-family: FreeMono, monospace;
+  font-weight: 800;
+}

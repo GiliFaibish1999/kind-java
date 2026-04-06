@@ -1,0 +1,46 @@
+{
+  "resources": [
+    {
+      "id": 1,
+      "name": "Resource 1",
+      "title": "Gili - First Resource",
+      "subtitle": "Resource - 1",
+      "text": "My first paragraph.",
+      "theme": {
+        "background": "radial-gradient(#E9D7FA ,#D09CF7)",
+        "titleColor": "#6f3b9dff",
+        "subtitleColor": "purple",
+        "buttonBorder": "#ad5afb",
+        "buttonHover": "#5e11bc"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Resource 2",
+      "title": "Gili - Second Resource",
+      "subtitle": "Resource - 2",
+      "text": "My second paragraph.",
+      "theme": {
+        "background": "radial-gradient(#DEF2FA ,#3EC3FA)",
+        "titleColor": "#1100C4",
+        "subtitleColor": "#086CCC",
+        "buttonBorder": "#078bb3",
+        "buttonHover": "#050087"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Resource 3",
+      "title": "Gili - Third Resource",
+      "subtitle": "Resource - 3",
+      "text": "My third paragraph.",
+      "theme": {
+        "background": "radial-gradient(#C4FFD8 ,#25C45D)",
+        "titleColor": "#006335",
+        "subtitleColor": "#00870E",
+        "buttonBorder": "#3dfa3d",
+        "buttonHover": "#008309"
+      }
+    }
+  ]
+}
